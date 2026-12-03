@@ -1,4 +1,4 @@
--- Razorpay fulfillment payment ledger for the existing Brandify JSON order workflow.
+-- Razorpay fulfillment payment ledger for the existing Tagvery JSON order workflow.
 -- Run after schema.sql. Amounts are stored as integer paise.
 
 create table if not exists public.fulfillment_payments (
@@ -146,7 +146,7 @@ begin
     insert into public.fulfillment_payment_attempts(payment_id,razorpay_order_id,razorpay_payment_id,status)
       values(p.id,p_razorpay_order_id,p_payment_id,'paid') on conflict (razorpay_payment_id) do update set status='paid',updated_at=now();
     select * into rec from public.brandify_records where record_type='order' and record_id=p_order_id and owner_id=p.creator_id for update;
-    if not found then raise exception 'Brandify order record missing'; end if;
+    if not found then raise exception 'Tagvery order record missing'; end if;
     update public.brandify_records set data = data || jsonb_build_object(
       'status','Processing','paymentStatus','Paid','razorpayOrderId',p_razorpay_order_id,
       'razorpayPaymentId',p_payment_id,'paidAt',now(),'updatedAt',now(),

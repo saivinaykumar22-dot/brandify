@@ -1,4 +1,4 @@
--- Shared Brandify master product catalog.
+-- Shared Tagvery master product catalog.
 -- Run this once in the Supabase SQL Editor for the existing project.
 
 create table if not exists public.brandify_products (

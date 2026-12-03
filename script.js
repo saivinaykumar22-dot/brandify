@@ -1,5 +1,5 @@
 /* =========================================================
-   BRANDIFY
+   Tagvery
    JAVASCRIPT
 ========================================================= */
 
@@ -935,8 +935,8 @@ document.addEventListener("DOMContentLoaded", function () {
     section.querySelectorAll("[data-resource-coming-soon]").forEach(function (button) {
         button.addEventListener("click", function () {
             lastTrigger = button;
-            title.textContent = button.dataset.resourceComingSoon || "Brandify Resources";
-            message.textContent = `The ${title.textContent} resource is coming soon. We’re preparing practical guidance for your Brandify journey.`;
+            title.textContent = button.dataset.resourceComingSoon || "Tagvery Resources";
+            message.textContent = `The ${title.textContent} resource is coming soon. We’re preparing practical guidance for your Tagvery journey.`;
             dialog.showModal();
             dialog.querySelector(".resource-dialog-ok").focus();
         });
@@ -1893,12 +1893,12 @@ document.addEventListener("DOMContentLoaded", function () {
             label: "YOUR LAUNCH",
             title: "Bring your product to market.",
             description:
-                "Launch your branded product while Brandify supports the operational process."
+                "Launch your branded product while Tagvery supports the operational process."
         },
 
         fulfillment: {
             status: "FULFILLMENT",
-            label: "BRANDIFY OPERATIONS",
+            label: "Tagvery OPERATIONS",
             title: "We handle the backend.",
             description:
                 "Orders move through preparation, packaging, fulfillment, and shipping."

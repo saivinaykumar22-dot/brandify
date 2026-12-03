@@ -1,5 +1,5 @@
 /* =========================================================
-   BRANDIFY
+   Tagvery
    GLOBAL
 ========================================================= */
 
@@ -197,6 +197,17 @@ a {
 /* =========================================================
    LOGO
 ========================================================= */
+
+.brand-logo {
+    height: 48px;
+}
+
+.brand-logo img {
+    display: block;
+    width: 150px;
+    height: 48px;
+    object-fit: contain;
+}
 
 .brand-logo {
 
@@ -4247,8 +4258,8 @@ a {
 
 }
 /* =========================================================
-   BRANDIFY — FOR CREATORS OVERVIEW
-   Uses existing Brandify design system
+   Tagvery — FOR CREATORS OVERVIEW
+   Uses existing Tagvery design system
 ========================================================= */
 
 .creator-overview {
@@ -4412,7 +4423,7 @@ a {
 
 
 /* =========================================================
-   BRANDIFY INFRASTRUCTURE ITEMS
+   Tagvery INFRASTRUCTURE ITEMS
 ========================================================= */
 
 .infrastructure-list {
@@ -4501,7 +4512,7 @@ a {
    FOR CREATORS — FINAL VISUAL ADJUSTMENTS
 ========================================================= */
 
-/* Brandify infrastructure heading in green */
+/* Tagvery infrastructure heading in green */
 
 .infrastructure-panel h3 {
     color: var(--green);
@@ -4586,7 +4597,7 @@ a {
 
 
 /* =========================================================
-   BRANDIFY INFRASTRUCTURE — BOX STYLE
+   Tagvery INFRASTRUCTURE — BOX STYLE
 ========================================================= */
 
 .infrastructure-list {
@@ -5426,7 +5437,7 @@ a {
 .resource-support h3 { margin-top: 8px; color: var(--text); font-family: var(--font-display); font-size: 23px; font-weight: 600; letter-spacing: -.025em; }
 .resource-support p { max-width: 540px; margin-top: 7px; color: var(--text-soft); font-size: 11px; line-height: 1.65; }
 .resource-support-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; }
-.resource-support-actions .primary-button,.resource-support-actions .secondary-button { min-height: 42px; padding: 0 15px; border-radius: 11px; font-size: 11px; }
+.resource-support-actions .primary-button,.resource-support-actions .secondary-button { min-height: 48px; padding: 0 15px; border-radius: 11px; font-size: 11px; }
 .resource-final-cta { display: grid; justify-items: center; margin-top: 48px; padding: 25px 18px 0; text-align: center; }
 .resource-final-cta h3 { margin: 9px 0 17px; color: var(--text); font-family: var(--font-display); font-size: clamp(21px, 2.5vw, 28px); font-weight: 600; letter-spacing: -.025em; }
 .resource-final-cta .primary-button { min-height: 45px; border-radius: 12px; }

@@ -1,6 +1,6 @@
 # Razorpay fulfillment payments
 
-The customer sale remains outside Brandify. Razorpay is used only when a creator pays Brandify's approved fulfillment cost.
+The customer sale remains outside Tagvery. Razorpay is used only when a creator pays Tagvery's approved fulfillment cost.
 
 ## Database setup
 
@@ -41,7 +41,7 @@ In the Razorpay Dashboard, enable automatic payment capture for the Orders API. 
 4. Try a failed payment and retry; verify the order remains `Awaiting Payment` and prior Razorpay payment attempts remain in the ledger.
 5. Deliver the same callback and webhook event twice; payment and notifications must remain single and consistent.
 6. Send an invalid checkout signature and invalid webhook signature; neither may change order/payment state.
-7. As a second creator, try to start payment against the first creator's Brandify order ID; the function must reject it.
+7. As a second creator, try to start payment against the first creator's Tagvery order ID; the function must reject it.
 8. Change the browser amount before calling Checkout; the server must continue using the approved paise amount from `fulfillment_payments`.
 9. Close the browser after paying. Reopen Order Details and confirm webhook reconciliation moves the order to `Processing`.
 10. Delay webhook delivery after payment. Server verification should reconcile captured status; replay the signed event and confirm one transition.

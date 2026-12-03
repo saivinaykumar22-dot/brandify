@@ -12,7 +12,7 @@ Deno.serve(async req => {
     const expected = await hmacHex(Deno.env.get("RAZORPAY_KEY_SECRET")!, `${rpOrderId}|${paymentId}`);
     if (!constantTimeEqual(expected, signature)) return json({ error: "Payment signature is invalid" }, 400);
     const payment = await razorpayRequest(`payments/${encodeURIComponent(paymentId)}`);
-    if (payment.order_id !== rpOrderId || Number(payment.amount) !== Number(pay.amount) || payment.currency !== "INR" || payment.status !== "captured") return json({ status: "pending", message: "Payment is not captured yet. Brandify will update this order when Razorpay confirms it." }, 202);
+    if (payment.order_id !== rpOrderId || Number(payment.amount) !== Number(pay.amount) || payment.currency !== "INR" || payment.status !== "captured") return json({ status: "pending", message: "Payment is not captured yet. Tagvery will update this order when Razorpay confirms it." }, 202);
     const { data: finalized, error: finalError } = await db.rpc("finalize_razorpay_payment", { p_order_id: brandifyOrderId, p_razorpay_order_id: rpOrderId, p_payment_id: paymentId });
     if (finalError || !finalized) throw new Error("Could not finalize verified payment");
     await sendPaymentNotification(db, user.id, brandifyOrderId, "Paid", pay.amount, paymentId);

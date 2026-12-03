@@ -1,4 +1,4 @@
-BRANDIFY HOW IT WORKS — STEP 01
+Tagvery HOW IT WORKS — STEP 01
 ===================================
 
 Files:
