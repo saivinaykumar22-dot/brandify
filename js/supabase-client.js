@@ -3,6 +3,7 @@
 
     const config = window.BRANDIFY_SUPABASE_CONFIG || {};
     const configured = Boolean(
+        localStorage.getItem("brandifyAdminLoggedIn") !== "true" &&
         window.supabase &&
         config.url &&
         config.publishableKey &&

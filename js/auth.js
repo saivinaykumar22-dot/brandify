@@ -389,18 +389,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const existingAccount = getAccount();
-        if (window.BrandifyBackend && window.BrandifyBackend.isConfigured()) {
-            window.BrandifyBackend.refresh().then(function () {
-                return window.BrandifyBackend.currentUser();
-            }).then(function (user) {
-                if (!user) return;
-                window.location.replace(window.BrandifyBackend.isAdmin()
-                    ? "admin-dashboard.html"
-                    : (localStorage.getItem("brandifyLaunchReady") === "true" ? "dashboard.html" : "onboarding.html"));
-            }).catch(function (error) {
-                if (loginMessage) loginMessage.textContent = error.message || "We couldn't verify your session. Please try signing in again.";
-            });
-        }
         if (!(window.BrandifyBackend && window.BrandifyBackend.isConfigured()) &&
             localStorage.getItem("brandifyLoggedIn") === "true" &&
             existingAccount &&
@@ -457,6 +445,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (hasError) return;
 
+            // Local prototype admin access: check these credentials before any backend auth.
+            if (window.BrandifyAdminAuth && window.BrandifyAdminAuth.login(email, password)) {
+                window.location.replace("admin-dashboard.html");
+                return;
+            }
+
             if (window.BrandifyBackend && window.BrandifyBackend.isConfigured()) {
                 setButtonLoading(loginButton, true);
                 const buttonText = loginButton && loginButton.querySelector(".button-text");
@@ -475,13 +469,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (buttonText) buttonText.textContent = "Sign In";
                 }
                 return;
-            }
-
-            if (window.BrandifyAdminAuth && window.BrandifyAdminAuth.login(email, password)) {
-
-                window.location.href = "admin-dashboard.html";
-                return;
-
             }
 
             const account = getAccount();
