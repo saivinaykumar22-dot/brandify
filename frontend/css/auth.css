@@ -1,5 +1,5 @@
 /* =========================================================
-   BRANDIFY AUTHENTICATION
+   Tagvery AUTHENTICATION
    STEP 2 — SIGN UP
    ========================================================= */
 
@@ -1524,3 +1524,5 @@ input::-ms-clear {
     }
 
 }
+
+.auth-logo img{display:block;width:150px;height:48px;object-fit:contain}

@@ -1,4 +1,4 @@
-/* Shared Brandify creator-workspace visual tokens and sizing. */
+/* Shared Tagvery creator-workspace visual tokens and sizing. */
 :root{--admin-ink:#172d29;--admin-muted:#71817d;--admin-line:#e4e9e6;--admin-green:#209b70;--admin-dark-green:#155440;--admin-soft:#eaf5ef;--admin-bg:#f8faf8}
 body.admin-body{background:var(--admin-bg);color:var(--admin-ink);font-family:var(--font-body);font-size:12px}
 .admin-sidebar{padding:27px 17px 16px}
@@ -111,3 +111,5 @@ body.admin-body{background:var(--admin-bg);color:var(--admin-ink);font-family:va
 @media(max-width:850px){.admin-toolbar{flex-wrap:wrap}.admin-toolbar .admin-search{flex:1 1 240px}.admin-toolbar .admin-filter-select{flex:1 1 160px}.admin-toolbar .admin-category-filter,.admin-toolbar .admin-status-filter,.admin-toolbar .admin-inventory-filter{width:auto}#productCount{margin-left:0}}
 @media(max-width:560px){.admin-topbar{height:62px;padding:0 15px;gap:10px}.admin-topbar-page{gap:6px;font-size:10px}.admin-topbar-page strong{font-size:11px}.admin-profile-trigger{gap:5px;font-size:9px}.admin-profile-trigger b{width:29px;height:29px;margin-left:3px}.admin-content{padding:23px 15px 38px}.admin-page-heading{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:19px}.admin-page-heading h1{font-size:24px}.admin-page-heading p{font-size:11px}.admin-stats{gap:10px}.admin-stat{padding:13px}.admin-stat strong{font-size:20px}.admin-panel{padding:15px}.admin-form-grid{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-login-card{padding:26px}.admin-toolbar .admin-search,.admin-toolbar .admin-filter-select{flex:1 1 100%;width:100%;max-width:none}}
 @media(max-width:390px){.admin-profile-trigger>span:not(.admin-online-dot),.admin-profile-trigger .admin-caret{display:none}}
+
+.admin-brand img{display:block;width:150px;height:48px;object-fit:contain;object-position:left center}

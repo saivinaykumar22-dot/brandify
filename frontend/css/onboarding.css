@@ -1,5 +1,5 @@
 
-/* Non-Brandify font families below are only used in creator-selected brand/store previews. */
+/* Non-Tagvery font families below are only used in creator-selected brand/store previews. */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 
@@ -3628,3 +3628,5 @@ font-family: var(--brand-font), var(--font-body);
     }
 
 }
+
+.onboarding-logo img,.dashboard-logo img{display:block;width:150px;height:48px;object-fit:contain}
