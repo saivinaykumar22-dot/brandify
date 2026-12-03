@@ -1,13 +1,15 @@
 (function () {
     "use strict";
-    const defaultCredentials = { email: "tagvery123@gmail.com", password: "Tagvery@Admin123" };
+    const defaultCredentials = { email: "tagvery@admin.com", password: "tagvery@321" };
+    const previousAdminEmails = ["brandify169@gmail.com", "tagvery123@gmail.com", "tavery@admin.com"];
 
     function credentials() {
         try {
             const saved = JSON.parse(localStorage.getItem("brandifyAdminCredentials") || "null");
             if (!saved) return defaultCredentials;
-            if (String(saved.email || "").trim().toLowerCase() === "brandify169@gmail.com") {
+            if (previousAdminEmails.includes(String(saved.email || "").trim().toLowerCase())) {
                 saved.email = defaultCredentials.email;
+                saved.password = defaultCredentials.password;
                 localStorage.setItem("brandifyAdminCredentials", JSON.stringify(saved));
             }
             return saved;
