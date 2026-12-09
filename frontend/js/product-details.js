@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     function catalogDestination() { return fromDashboard ? "dashboard.html#catalog" : "products.html"; }
 
     if (!product) {
-        root.innerHTML = `<div class="product-not-found"><h1>Product not found</h1><p>Choose a product from the Brandify catalog to see its details.</p><a href="${catalogDestination()}">← Back to Product Catalog</a></div>`;
+        root.innerHTML = `<div class="product-not-found"><h1>Product not found</h1><p>Choose a product from the Tagvery catalog to see its details.</p><a href="${catalogDestination()}">← Back to Product Catalog</a></div>`;
         return;
     }
 

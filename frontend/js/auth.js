@@ -1,6 +1,6 @@
 
 /* =========================================================
-   BRANDIFY AUTHENTICATION
+   Tagvery AUTHENTICATION
    FRONTEND ONLY - LOCAL STORAGE
    ========================================================= */
 
@@ -127,6 +127,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+    }
+
+    function resetOnboardingForAccount(email) {
+        const keys = [
+            "brandifyBrandName",
+            "brandifyCategory",
+            "brandifyProduct",
+            "brandifyCustomization",
+            "brandifyCustomizationArtwork",
+            "brandifyProductPricing",
+            "brandifyBrandIdentity",
+            "brandifyStoreSetup",
+            "brandifyPayoutDetails",
+            "brandifyBrandLogo",
+            "brandifyLaunchReady",
+            "brandifyOnboardingStep"
+        ];
+        keys.forEach(function (key) {
+            localStorage.removeItem(key);
+            localStorage.removeItem(`${key}Skipped`);
+        });
+        const owner = String(email || "").trim().toLowerCase();
+        if (owner) localStorage.setItem("brandifyOnboardingOwner", owner);
     }
 
 
@@ -293,6 +316,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 try {
                     const result = await window.BrandifyBackend.signUp({ fullName: fullName, phone: phone, email: email, password: password });
                     if (result.error) throw result.error;
+                    resetOnboardingForAccount(email);
                     if (!result.data.session) {
                         alert("Your account was created, but Supabase did not start a login session. Turn off email confirmation in your Supabase Auth settings, then sign in.");
                         window.location.href = "login.html";
@@ -319,6 +343,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 password: password
 
             };
+
+            resetOnboardingForAccount(email);
 
             localStorage.setItem(
                 "brandifyAccount",
@@ -381,26 +407,18 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         function redirectCreatorBySetup() {
+            const account = getAccount();
+            const accountEmail = String(account && account.email || "").trim().toLowerCase();
+            const onboardingOwner = String(localStorage.getItem("brandifyOnboardingOwner") || "").trim().toLowerCase();
+            const setupBelongsToAccount = !onboardingOwner || !accountEmail || onboardingOwner === accountEmail;
             window.location.replace(
-                localStorage.getItem("brandifyLaunchReady") === "true"
+                localStorage.getItem("brandifyLaunchReady") === "true" && setupBelongsToAccount
                     ? "dashboard.html"
                     : "onboarding.html"
             );
         }
 
         const existingAccount = getAccount();
-        if (window.BrandifyBackend && window.BrandifyBackend.isConfigured()) {
-            window.BrandifyBackend.refresh().then(function () {
-                return window.BrandifyBackend.currentUser();
-            }).then(function (user) {
-                if (!user) return;
-                window.location.replace(window.BrandifyBackend.isAdmin()
-                    ? "admin-dashboard.html"
-                    : (localStorage.getItem("brandifyLaunchReady") === "true" ? "dashboard.html" : "onboarding.html"));
-            }).catch(function (error) {
-                if (loginMessage) loginMessage.textContent = error.message || "We couldn't verify your session. Please try signing in again.";
-            });
-        }
         if (!(window.BrandifyBackend && window.BrandifyBackend.isConfigured()) &&
             localStorage.getItem("brandifyLoggedIn") === "true" &&
             existingAccount &&
@@ -475,13 +493,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (buttonText) buttonText.textContent = "Sign In";
                 }
                 return;
-            }
-
-            if (window.BrandifyAdminAuth && window.BrandifyAdminAuth.login(email, password)) {
-
-                window.location.href = "admin-dashboard.html";
-                return;
-
             }
 
             const account = getAccount();

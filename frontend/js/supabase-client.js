@@ -82,7 +82,7 @@
             return row.data && typeof row.data === "object" ? Object.assign({}, row.data, { id: row.id }) : null;
         }).filter(Boolean);
 
-        // On first setup, seed the shared catalog once from the existing Brandify catalog.
+        // On first setup, seed the shared catalog once from the existing Tagvery catalog.
         if (!products.length && adminUser) {
             const existing = localCatalog();
             if (existing.length) {
@@ -241,8 +241,8 @@
     }
 
     function reportError(error) {
-        console.error("Brandify backend error:", error);
-        window.dispatchEvent(new CustomEvent("brandify-backend-error", { detail: { message: error && error.message || "Could not sync Brandify data." } }));
+        console.error("Tagvery backend error:", error);
+        window.dispatchEvent(new CustomEvent("brandify-backend-error", { detail: { message: error && error.message || "Could not sync Tagvery data." } }));
     }
 
     const backend = {

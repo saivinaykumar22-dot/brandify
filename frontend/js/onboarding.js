@@ -67,6 +67,42 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    const onboardingOwnerKey = "brandifyOnboardingOwner";
+    const activeOnboardingOwner = String(savedAccount.email || "").trim().toLowerCase();
+    const onboardingUrl = new URL(window.location.href);
+    const isNewAccount = onboardingUrl.searchParams.get("created") === "1";
+    const previousOnboardingOwner = localStorage.getItem(onboardingOwnerKey);
+    const onboardingStorageKeys = [
+        "brandifyBrandName",
+        "brandifyCategory",
+        "brandifyProduct",
+        "brandifyCustomization",
+        "brandifyCustomizationArtwork",
+        "brandifyProductPricing",
+        "brandifyBrandIdentity",
+        "brandifyStoreSetup",
+        "brandifyPayoutDetails",
+        "brandifyBrandLogo",
+        "brandifyLaunchReady",
+        "brandifyOnboardingStep"
+    ];
+
+    if (isNewAccount || (previousOnboardingOwner && previousOnboardingOwner !== activeOnboardingOwner)) {
+        onboardingStorageKeys.forEach(function (key) {
+            localStorage.removeItem(key);
+            localStorage.removeItem(`${key}Skipped`);
+        });
+    }
+
+    if (activeOnboardingOwner) {
+        localStorage.setItem(onboardingOwnerKey, activeOnboardingOwner);
+    }
+
+    if (isNewAccount) {
+        onboardingUrl.searchParams.delete("created");
+        window.history.replaceState({}, document.title, onboardingUrl.toString());
+    }
+
 
     /* =====================================================
        PROFILE
@@ -415,8 +451,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateProgress(stepNumber) {
         const totalSteps = steps.length;
+        const launchComplete = localStorage.getItem("brandifyLaunchReady") === "true";
         const completedSteps = steps.filter(function (step, index) {
-            return step.optional || index < stepNumber;
+            return index < stepNumber || (step.type === "final" && launchComplete);
         }).length;
         const percentage = Math.round((completedSteps / totalSteps) * 100);
 
@@ -438,7 +475,7 @@ document.addEventListener("DOMContentLoaded", function () {
         segments.forEach(function (segment, index) {
             segment.classList.toggle(
                 "active",
-                steps[index].optional || index < stepNumber
+                index < stepNumber || (steps[index].type === "final" && launchComplete)
             );
         });
 
@@ -1509,7 +1546,7 @@ function renderStoreSetupStep(step) {
                             <div class="step7-url-input">
 
                                 <span>
-                                    brandify.store/
+                                    Tagvery.store/
                                 </span>
 
                                 <input
@@ -2685,7 +2722,7 @@ if (step.type === "brandIdentity") {
         }
 
         if (step.type === "final" && localStorage.getItem("brandifyLaunchReady") === "true") {
-            onboardingContent.innerHTML = `<div class="launch-success"><span class="launch-success-icon">✓</span><h2>Your Brand is Ready!</h2><p>Your Brandify setup is complete.</p><a class="continue-button launch-dashboard-button" href="dashboard.html"><span>Go to Dashboard →</span></a></div>`;
+            onboardingContent.innerHTML = `<div class="launch-success"><span class="launch-success-icon">✓</span><h2>Your Brand is Ready!</h2><p>Your Tagvery setup is complete.</p><a class="continue-button launch-dashboard-button" href="dashboard.html"><span>Go to Dashboard →</span></a></div>`;
             return;
         }
 
@@ -2777,7 +2814,7 @@ if (step.type === "brandIdentity") {
                 localStorage.setItem("brandifyLaunchReady", "true");
                 localStorage.setItem("brandifyOnboardingStep", "9");
                 if (window.BrandifyCreatorData) window.BrandifyCreatorData.sync();
-                onboardingContent.innerHTML = `<div class="launch-success"><span class="launch-success-icon">✓</span><h2>Your Brand is Ready!</h2><p>Your Brandify setup is complete.</p><a class="continue-button launch-dashboard-button" href="dashboard.html"><span>Go to Dashboard →</span></a></div>`;
+                onboardingContent.innerHTML = `<div class="launch-success"><span class="launch-success-icon">✓</span><h2>Your Brand is Ready!</h2><p>Your Tagvery setup is complete.</p><a class="continue-button launch-dashboard-button" href="dashboard.html"><span>Go to Dashboard →</span></a></div>`;
             });
         }
 

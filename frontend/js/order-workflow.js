@@ -12,7 +12,7 @@
         window.dispatchEvent(new CustomEvent("brandify-storage-update", { detail: { key: key } }));
         if (window.BrandifyBackend && window.BrandifyBackend.isConfigured()) {
             window.BrandifyBackend.persistRecords(key, value).catch(function (error) {
-                console.error("Brandify order sync failed:", error);
+                console.error("Tagvery order sync failed:", error);
                 window.dispatchEvent(new CustomEvent("brandify-backend-error", { detail: { message: error && error.message || "Could not sync order data." } }));
             });
         }

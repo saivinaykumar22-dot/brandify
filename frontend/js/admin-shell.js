@@ -21,7 +21,7 @@
         const pageNodes = Array.from(root.childNodes);
 
         root.innerHTML = `<aside class="admin-sidebar" aria-label="Admin navigation">
-            <a class="admin-brand" href="admin-dashboard.html" aria-label="Brandify admin home"><span class="admin-brand-mark" aria-hidden="true"><i></i></span><span class="admin-brand-word">Brandify<span>.</span></span></a>
+            <a class="admin-brand" href="admin-dashboard.html" aria-label="Tagvery admin home"><img src="../assets/tagvery-logo.png" alt="Tagvery"></a>
             <div class="admin-workspace-picker"><span class="admin-workspace-avatar">SA</span><span><strong>Super Admin</strong><small>Admin workspace</small></span></div>
             <nav>${links.map(function (item) { return `<a class="${activePage === item[0] ? "active" : ""}" href="${item[0]}"><span class="admin-nav-icon" aria-hidden="true">${item[2]}</span>${item[1]}</a>`; }).join("")}</nav>
             <div class="admin-sidebar-bottom"><button type="button" class="admin-logout" id="adminLogout"><span aria-hidden="true">↪</span>Logout</button><div class="admin-sidebar-user"><span class="admin-avatar">SA</span><span>Super Admin<small>Administrator</small></span></div></div>

@@ -39,7 +39,7 @@
         localStorage.setItem("brandifyCreators", JSON.stringify(creators));
         if (window.BrandifyBackend && window.BrandifyBackend.isConfigured()) {
             window.BrandifyBackend.updateProfile({ fullName: row.name, phone: row.phone, brandName: row.brandName }).catch(function (error) {
-                console.error("Brandify profile sync failed:", error);
+                console.error("Tagvery profile sync failed:", error);
             });
         }
         return row;
