@@ -2021,25 +2021,6 @@ function renderCustomizationStep(step) {
     return `
 
         <div class="step4-container">
-
-            <div class="step4-heading-row">
-
-                <div class="step4-heading-content">
-
-
-                    <h2>Customize Your Products</h2>
-
-                    <p>
-                        Make your products uniquely yours.
-                        Choose how you want to customize your selected products.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-
             <section class="step4-section">
 
                 <div class="step4-section-heading">
