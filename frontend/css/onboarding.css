@@ -2397,6 +2397,259 @@ strong {
     }
 
 }
+
+/* Refined Step 4 layout */
+.step4-container {
+    display: grid;
+    gap: 18px;
+    color: var(--text);
+}
+
+.step4-section {
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid #e4e9e6;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(20, 50, 40, 0.035);
+}
+
+.step4-section-heading {
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.step4-section-heading h3 {
+    margin: 0 0 5px;
+    color: #203744;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.step4-section-heading p {
+    color: #71817d;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.step4-product-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.step4-product-actions > span {
+    border-radius: 999px;
+    padding: 6px 10px;
+    background: #edf8f2;
+    color: #39745d;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.step4-modify-button {
+    min-height: 38px;
+    border-radius: 10px;
+    padding: 8px 12px;
+    color: #286b52;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.step4-selected-products {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.step4-product-card {
+    min-height: 82px;
+    padding: 10px;
+    border-color: #e7eeea;
+    border-radius: 12px;
+    background: #fbfcfb;
+}
+
+.step4-product-image {
+    width: 58px;
+    height: 58px;
+    border-radius: 10px;
+}
+
+.step4-product-details strong {
+    color: #203744;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.step4-product-details span {
+    font-size: 11px;
+}
+
+.step4-product-details small {
+    font-size: 10px;
+}
+
+.step4-options-grid {
+    gap: 14px;
+}
+
+.step4-option-card {
+    min-height: 138px;
+    gap: 14px;
+    padding: 14px;
+    border-color: #e4e9e6;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(20, 50, 40, 0.035);
+}
+
+.step4-option-card:hover {
+    border-color: #a9d8c5;
+    box-shadow: 0 8px 20px rgba(35, 89, 68, 0.08);
+}
+
+.step4-option-card:has(input:checked) {
+    border-color: #65b998;
+    background: #f5fbf7;
+    box-shadow: 0 0 0 2px rgba(101, 185, 152, 0.12);
+}
+
+.step4-option-card input {
+    top: 12px;
+    left: auto;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+}
+
+.step4-option-image {
+    width: 76px;
+    height: 76px;
+    margin: 0;
+    border-radius: 12px;
+    background: #f2f6f3;
+}
+
+.step4-option-content strong {
+    padding-right: 16px;
+    color: #203744;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.step4-option-content p {
+    margin-bottom: 10px;
+    color: #71817d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.step4-tags {
+    gap: 6px;
+}
+
+.step4-tags span {
+    padding: 5px 8px;
+    color: #39745d;
+    font-size: 10px;
+}
+
+.step4-artwork-upload {
+    width: 100%;
+    max-width: none;
+    min-height: 78px;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.step4-artwork-upload strong {
+    color: #203744;
+    font-size: 13px;
+}
+
+.step4-artwork-upload small {
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.step4-artwork-preview {
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+.step4-bottom-note {
+    margin-top: 0;
+    padding: 16px;
+    border: 1px solid #d9efe3;
+    border-radius: 14px;
+}
+
+.step4-bottom-note strong {
+    font-size: 13px;
+}
+
+.step4-bottom-note p {
+    color: #71817d;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+@media (max-width: 700px) {
+    .step4-section {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .step4-section-heading {
+        gap: 10px;
+    }
+
+    .step4-product-actions {
+        justify-content: flex-start;
+    }
+
+    .step4-selected-products {
+        grid-template-columns: 1fr;
+    }
+
+    .step4-option-card {
+        min-height: 0;
+        align-items: center;
+        padding: 13px;
+    }
+
+    .step4-option-image {
+        width: 64px;
+        height: 64px;
+    }
+
+    .step4-option-content strong {
+        font-size: 13px;
+    }
+
+    .step4-option-content p {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .step4-section {
+        padding: 13px;
+    }
+
+    .step4-option-card {
+        gap: 10px;
+        padding: 11px;
+    }
+
+    .step4-option-image {
+        width: 54px;
+        height: 54px;
+    }
+}
+
 /* =====================================================
    STEP 5 - PRODUCT PRICING
    ===================================================== */
